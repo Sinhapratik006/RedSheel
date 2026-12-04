@@ -1,4 +1,4 @@
-import ContactFlow from "../../components/ContactFlow";
+import Booking from "../../components/Booking";
 import PageIntro from "../../components/PageIntro";
 import SiteCanvas from "../../components/SiteCanvas";
 import { pageMeta } from "../../lib/meta";
@@ -23,7 +23,7 @@ export default function ContactPage() {
         <br />
         <em>and we'll go look.</em>
       </PageIntro>
-      <ContactFlow />
+      <Booking />
     </SiteCanvas>
   );
 }
