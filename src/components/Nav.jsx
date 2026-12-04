@@ -1,161 +1,192 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { SITE_NAME } from "../config";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import { motion, useScroll } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo";
 
-const NAV_ITEMS = [
-  { href: "/services", label: "Services" },
-  { href: "/results", label: "Results" },
-  { href: "/contact", label: "Contact" },
+// "What we do" opens a dropdown. Each link carries a one-line reason to click,
+// as the client's list of 23 November asks.
+const whatWeDo = [
+  ["/services#reddit-posts", "Reddit posts", "Written for the community, not at it"],
+  ["/services#comments", "Comments", "The threads your category already has"],
+  ["/services#your-own-subreddit", "Your own subreddit", "Built from nothing and run end to end"],
+  ["/#how-it-works", "How it works", "What lands in your inbox, and when"],
+  ["/how-to-choose-a-reddit-marketing-agency", "How to choose", "What to ask any Reddit agency before you sign"],
 ];
+const whatWeDoPaths = ["/services", "/how-to-choose-a-reddit-marketing-agency"];
 
 export default function Nav() {
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef(null);
+  const menuRef = useRef(null);
+  const dropdownRef = useRef(null);
+  const dropdownButtonRef = useRef(null);
+  const closeTimer = useRef(null);
+  const hovered = useRef(false);
+  const { scrollYProgress } = useScroll();
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
+    setOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
-
+  // The header is fixed to the top of the screen. Once the page scrolls it gets a
+  // shadow, so it reads as a bar that stays with the reader.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    function handleKey(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    }
+    function outside(event) {
+      if (
+        !menuRef.current?.contains(event.target) &&
+        !toggleRef.current?.contains(event.target)
+      )
+        setOpen(false);
+    }
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    function handleKey(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        dropdownButtonRef.current?.focus();
+      }
+    }
+    function outside(event) {
+      if (!dropdownRef.current?.contains(event.target)) setMenuOpen(false);
+    }
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [menuOpen]);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  // A mouse opens the dropdown on hover. Touch and keyboard use the button. The
+  // short delay on leaving lets the pointer cross the gap to the panel, and a
+  // click while hovering keeps the panel open instead of closing it.
+  function hoverOpen(event) {
+    if (event.pointerType !== "mouse") return;
+    hovered.current = true;
+    clearTimeout(closeTimer.current);
+    setMenuOpen(true);
+  }
+  function hoverClose(event) {
+    if (event.pointerType !== "mouse") return;
+    hovered.current = false;
+    closeTimer.current = setTimeout(() => setMenuOpen(false), 160);
+  }
   return (
-    <header className="fixed inset-x-0 top-0 z-50 w-full border-b-2 border-dashed border-[#d8c8b5] bg-[#f5efe4]/94 backdrop-blur-md dark:border-[#3d3024] dark:bg-[#17120f]/94">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
-        <div
-          className={`flex w-full items-center justify-between px-0 py-3 transition-all duration-300 sm:py-4 ${
-            isScrolled || isMobileMenuOpen
-              ? "opacity-100"
-              : "opacity-100"
-          }`}
-        >
-          <div className="flex items-center gap-3">
-            <Link
-              className="group inline-flex items-center rounded-[15px] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500"
-              href="/"
-              aria-label={SITE_NAME}
-            >
-              <img
-                src="/redsheel-brand.svg"
-                alt=""
-                className="h-10 w-auto object-contain opacity-95 transition duration-300 group-hover:opacity-100 dark:hidden sm:h-11"
-              />
-              <img
-                src="/redsheel-brand-dark.svg"
-                alt=""
-                className="hidden h-10 w-auto object-contain opacity-95 transition duration-300 group-hover:opacity-100 dark:block sm:h-11"
-              />
-            </Link>
-          </div>
-
-          <nav className="hidden items-center gap-8 md:flex">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative text-[13px] transition-colors duration-300 ${
-                    isActive 
-                      ? "text-brand-400 dark:text-brand-400" 
-                      : "text-[#7a614d] hover:text-[#241913] dark:text-[#b8ab98] dark:hover:text-[#f6ecde]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="hidden sm:block">
-              <ThemeToggle />
-            </div>
-            <Link
-              className="hidden group relative h-10 items-center rounded-full bg-brand-500 px-5 text-[13px] font-medium leading-none text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_26px_rgba(243,68,81,0.22)] transition duration-200 hover:bg-brand-600 md:inline-flex"
-              href="/contact"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[4px] rounded-full border-2 border-dashed border-white/55"
-              />
-              Book a Call
-              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-            </Link>
-
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <div className="container nav-inner">
+        <Link href="/" aria-label="Redsheel home" className="brand">
+          <Logo />
+        </Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <div
+            ref={dropdownRef}
+            className="nav-menu"
+            onPointerEnter={hoverOpen}
+            onPointerLeave={hoverClose}
+          >
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fff8ef] text-[#241913] transition hover:bg-[#f8efe2] dark:bg-[#241c16] dark:text-[#f6ecde] dark:hover:bg-[#2d251f] md:hidden"
-              aria-label="Toggle menu"
+              ref={dropdownButtonRef}
+              className="nav-menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="nav-what-we-do"
+              data-current={whatWeDoPaths.includes(pathname) || undefined}
+              onClick={() => setMenuOpen(hovered.current || !menuOpen)}
             >
-              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              What we do
+              <ChevronDown size={14} aria-hidden="true" />
             </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu Dropdown */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="absolute left-4 right-4 top-[72px] mt-2 origin-top rounded-[24px] border border-[#d6c7b4] bg-[#fff9f1] p-5 shadow-[0_18px_50px_rgba(74,39,21,0.14)] dark:border-[#4a392b] dark:bg-[#201913] dark:shadow-[0_18px_50px_rgba(0,0,0,0.32)] sm:left-8 sm:right-8 sm:top-[80px] md:hidden"
-            >
-              <nav className="flex flex-col gap-4">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`text-base transition-colors ${
-                        isActive ? "text-brand-400" : "text-[#6f5947] dark:text-[#d2c3ae]"
-                      }`}
-                    >
-                      {item.label}
+            <div id="nav-what-we-do" className="nav-dropdown" hidden={!menuOpen}>
+              <ul>
+                {whatWeDo.map(([href, label, note]) => (
+                  <li key={href}>
+                    <Link href={href} onClick={() => setMenuOpen(false)}>
+                      <strong>{label}</strong>
+                      <span>{note}</span>
                     </Link>
-                  );
-                })}
-              </nav>
-              
-              <div className="mt-6 flex flex-col gap-4 border-t-2 border-dashed border-[#ded1bf] pt-6 dark:border-[#3a2c21]">
-                <Link
-                  className="group relative inline-flex h-10 w-full items-center justify-center rounded-full bg-brand-500 px-5 text-[13px] font-medium leading-none text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_26px_rgba(243,68,81,0.22)] transition hover:bg-brand-600"
-                  href="/contact"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-[4px] rounded-full border-2 border-dashed border-white/55"
-                  />
-                  Book a Call
-                  <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-                </Link>
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-sm text-[#6f5947] dark:text-[#b8ab98]">Theme</span>
-                  <ThemeToggle />
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <Link href="/faq" aria-current={pathname === "/faq" ? "page" : undefined}>
+            FAQ
+          </Link>
+        </nav>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <Link href="/contact" className="button button-small button-dark">
+            Book a call <ArrowUpRight size={15} />
+          </Link>
+          <button
+            ref={toggleRef}
+            className="menu-toggle"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
+      <nav
+        ref={menuRef}
+        id="mobile-navigation"
+        className="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden={!open}
+      >
+        <span className="mobile-nav-label">What we do</span>
+        {whatWeDo.map(([href, label, note]) => (
+          <Link key={href} href={href} className="mobile-nav-sub" onClick={() => setOpen(false)}>
+            <span>
+              <strong>{label}</strong>
+              <small>{note}</small>
+            </span>
+            <ArrowUpRight size={18} />
+          </Link>
+        ))}
+        <Link href="/faq" onClick={() => setOpen(false)}>
+          FAQ
+          <ArrowUpRight size={18} />
+        </Link>
+        <Link href="/contact" onClick={() => setOpen(false)}>
+          Book a call <ArrowUpRight size={18} />
+        </Link>
+      </nav>
+      <motion.div
+        className="reading-progress"
+        style={{ scaleX: scrollYProgress }}
+      />
     </header>
   );
 }

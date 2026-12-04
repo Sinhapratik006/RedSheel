@@ -1,0 +1,887 @@
+{
+  "routes": {
+    "layouts": [
+      {
+        "route": "/",
+        "viewport": 320,
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "/",
+        "viewport": 390,
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "/",
+        "viewport": 768,
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "route": "/",
+        "viewport": 1440,
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "/services",
+        "viewport": 320,
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "/services",
+        "viewport": 390,
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "/services",
+        "viewport": 768,
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "route": "/services",
+        "viewport": 1440,
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "/results",
+        "viewport": 320,
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "/results",
+        "viewport": 390,
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "/results",
+        "viewport": 768,
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "route": "/results",
+        "viewport": 1440,
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "route": "/contact",
+        "viewport": 320,
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "route": "/contact",
+        "viewport": 390,
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "route": "/contact",
+        "viewport": 768,
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "route": "/contact",
+        "viewport": 1440,
+        "width": 1440,
+        "overflow": false
+      }
+    ],
+    "accessibility": [
+      {
+        "route": "/",
+        "violations": []
+      },
+      {
+        "route": "/services",
+        "violations": []
+      },
+      {
+        "route": "/results",
+        "violations": []
+      },
+      {
+        "route": "/contact",
+        "violations": []
+      },
+      {
+        "route": "/ (dark)",
+        "violations": []
+      }
+    ],
+    "interactions": [
+      "Campaign carousel advances and wraps through all six results.",
+      "Service accordion opens the selected service and closes the previous service.",
+      "FAQ controls expand and collapse the corresponding answers.",
+      "Theme switching works and persists after reload.",
+      "Mobile navigation supports Escape and closes after same-page anchor navigation.",
+      "Pricing preserves the selected plan and calendar loads only on request.",
+      "Audit form routes to the configured calendar and encodes the email correctly. No real booking was submitted.",
+      "Reduced motion removes parallax transforms and the pinned story layout."
+    ],
+    "errors": []
+  },
+  "themesAndFraming": {
+    "accessibility": [
+      {
+        "route": "/",
+        "theme": "light",
+        "violations": []
+      },
+      {
+        "route": "/services",
+        "theme": "light",
+        "violations": []
+      },
+      {
+        "route": "/results",
+        "theme": "light",
+        "violations": []
+      },
+      {
+        "route": "/contact",
+        "theme": "light",
+        "violations": []
+      },
+      {
+        "route": "/",
+        "theme": "dark",
+        "violations": []
+      },
+      {
+        "route": "/services",
+        "theme": "dark",
+        "violations": []
+      },
+      {
+        "route": "/results",
+        "theme": "dark",
+        "violations": []
+      },
+      {
+        "route": "/contact",
+        "theme": "dark",
+        "violations": []
+      }
+    ],
+    "framing": [
+      {
+        "width": 1000,
+        "bounds": [
+          {
+            "left": 161,
+            "right": 641.46875,
+            "clip": 50,
+            "width": 1000
+          },
+          {
+            "left": 86,
+            "right": 506.359375,
+            "clip": 50,
+            "width": 1000
+          },
+          {
+            "left": 196,
+            "right": 665.21875,
+            "clip": 50,
+            "width": 1000
+          }
+        ]
+      },
+      {
+        "width": 1280,
+        "bounds": [
+          {
+            "left": 157,
+            "right": 772,
+            "clip": 64,
+            "width": 1280
+          },
+          {
+            "left": 82,
+            "right": 620.0625,
+            "clip": 64,
+            "width": 1280
+          },
+          {
+            "left": 192,
+            "right": 792.59375,
+            "clip": 64,
+            "width": 1280
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "bounds": [
+          {
+            "left": 157,
+            "right": 848.875,
+            "clip": 72,
+            "width": 1440
+          },
+          {
+            "left": 82,
+            "right": 687.3125,
+            "clip": 72,
+            "width": 1440
+          },
+          {
+            "left": 192,
+            "right": 867.671875,
+            "clip": 72,
+            "width": 1440
+          }
+        ]
+      }
+    ]
+  },
+  "motion": {
+    "frames": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "fraction": 0,
+        "position": "sticky",
+        "sticky": {
+          "top": 87,
+          "bottom": 1000,
+          "left": 0,
+          "right": 1440
+        },
+        "question": {
+          "top": 251.23654174804688,
+          "bottom": 535.388427734375,
+          "left": 619.3451538085938,
+          "right": 1117.3736572265625
+        },
+        "reply": {
+          "top": 527.5135498046875,
+          "bottom": 808.9864501953125,
+          "left": 785.8067626953125,
+          "right": 1319.9119873046875
+        },
+        "destination": {
+          "top": 773.09375,
+          "bottom": 873.875,
+          "left": 645.359375,
+          "right": 918.359375
+        },
+        "caption": {
+          "top": 895.578125,
+          "bottom": 909.078125,
+          "left": 556.734375,
+          "right": 1360
+        },
+        "foot": {
+          "top": 929.078125,
+          "bottom": 963.578125,
+          "left": 80,
+          "right": 1360
+        },
+        "chapter": 0,
+        "transforms": [
+          "matrix(0.994522, -0.104528, 0.104528, 0.994522, -20, 28)",
+          "matrix(0.992546, 0.121869, -0.121869, 0.992546, 42, 65)",
+          "matrix(1, 0, 0, 1, -26, 15)",
+          "matrix(0.978148, -0.207912, 0.207912, 0.978148, 0, 10)"
+        ],
+        "path": "0.08 1",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "fraction": 0.5,
+        "position": "sticky",
+        "sticky": {
+          "top": 87,
+          "bottom": 1000,
+          "left": 0,
+          "right": 1440
+        },
+        "question": {
+          "top": 225.30264282226562,
+          "bottom": 495.8290710449219,
+          "left": 636.0225219726562,
+          "right": 1128.2723388671875
+        },
+        "reply": {
+          "top": 508.0281982421875,
+          "bottom": 763.8402709960938,
+          "left": 770.0538940429688,
+          "right": 1295.162353515625
+        },
+        "destination": {
+          "top": 760.1674194335938,
+          "bottom": 860.9486694335938,
+          "left": 656.5621948242188,
+          "right": 929.5621337890625
+        },
+        "caption": {
+          "top": 895.578125,
+          "bottom": 909.078125,
+          "left": 556.734375,
+          "right": 1360
+        },
+        "foot": {
+          "top": 929.078125,
+          "bottom": 963.578125,
+          "left": 80,
+          "right": 1360
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997216, -0.0745696, 0.0745696, 0.997216, -6.21194, -4.74664)",
+          "matrix(0.997584, 0.0694755, -0.0694755, 0.997584, 21.7488, 32.6842)",
+          "matrix(1, 0, 0, 1, -14.7972, 2.07369)",
+          "matrix(0.999903, -0.0139133, 0.0139133, 0.999903, 0, -37.3965)"
+        ],
+        "path": "0.4764067405678563 1",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "height": 1000,
+        "fraction": 1,
+        "position": "sticky",
+        "sticky": {
+          "top": 87,
+          "bottom": 1000,
+          "left": 0,
+          "right": 1440
+        },
+        "question": {
+          "top": 195.48646545410156,
+          "bottom": 449.9637451171875,
+          "left": 655.5714111328125,
+          "right": 1140.58935546875
+        },
+        "reply": {
+          "top": 485.95062255859375,
+          "bottom": 711.232177734375,
+          "left": 752.7555541992188,
+          "right": 1265.65771484375
+        },
+        "destination": {
+          "top": 745.2302856445312,
+          "bottom": 846.0115356445312,
+          "left": 669.5076904296875,
+          "right": 942.5076904296875
+        },
+        "caption": {
+          "top": 895.578125,
+          "bottom": 909.078125,
+          "left": 556.734375,
+          "right": 1360
+        },
+        "foot": {
+          "top": 929.078125,
+          "bottom": 963.578125,
+          "left": 80,
+          "right": 1360
+        },
+        "chapter": 2,
+        "transforms": [
+          "matrix(0.999205, -0.039868, 0.039868, 0.999205, 9.721, -42.5874)",
+          "matrix(0.999962, 0.00870088, -0.00870088, 0.999962, -1.65273, -4.65861)",
+          "matrix(1, 0, 0, 1, -1.85168, -12.8634)",
+          "matrix(0.977606, 0.210443, -0.210443, 0.977606, 0, -92.166)"
+        ],
+        "path": "0.934478889703879 1",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "fraction": 0,
+        "position": "relative",
+        "sticky": {
+          "top": 0,
+          "bottom": 904.15625,
+          "left": 0,
+          "right": 1440
+        },
+        "question": {
+          "top": 126.29061889648438,
+          "bottom": 392.76983642578125,
+          "left": 640.9610595703125,
+          "right": 1131.4296875
+        },
+        "reply": {
+          "top": 410.9547119140625,
+          "bottom": 659.0955200195312,
+          "left": 765.5679321289062,
+          "right": 1287.7576904296875
+        },
+        "destination": {
+          "top": 664.95068359375,
+          "bottom": 765.73193359375,
+          "left": 659.85107421875,
+          "right": 932.85107421875
+        },
+        "caption": {
+          "top": 804.15625,
+          "bottom": 817.65625,
+          "left": 556.734375,
+          "right": 1360
+        },
+        "foot": {
+          "top": 837.65625,
+          "bottom": 872.15625,
+          "left": 80,
+          "right": 1360
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997835, -0.0657603, 0.0657603, 0.997835, -2.16405, -14.3604)",
+          "matrix(0.998538, 0.0540507, -0.0540507, 0.998538, 15.8034, 23.197)",
+          "matrix(1, 0, 0, 1, -11.5083, -1.72121)",
+          "matrix(0.999055, 0.0434749, -0.0434749, 0.999055, 0, -51.3111)"
+        ],
+        "path": "0.5927836503815295 1",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "fraction": 0.5,
+        "position": "relative",
+        "sticky": {
+          "top": -2,
+          "bottom": 902.15625,
+          "left": 0,
+          "right": 1440
+        },
+        "question": {
+          "top": 127.31460571289062,
+          "bottom": 395.4094543457031,
+          "left": 638.9903564453125,
+          "right": 1130.173583984375
+        },
+        "reply": {
+          "top": 411.20367431640625,
+          "bottom": 662.4092407226562,
+          "left": 767.3484497070312,
+          "right": 1290.716552734375
+        },
+        "destination": {
+          "top": 664.4631958007812,
+          "bottom": 765.2444458007812,
+          "left": 658.5402221679688,
+          "right": 931.5402221679688
+        },
+        "caption": {
+          "top": 802.15625,
+          "bottom": 815.65625,
+          "left": 556.734375,
+          "right": 1360
+        },
+        "foot": {
+          "top": 835.65625,
+          "bottom": 870.15625,
+          "left": 80,
+          "right": 1360
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997598, -0.0692721, 0.0692721, 0.997598, -3.77743, -10.5286)",
+          "matrix(0.998186, 0.0602004, -0.0602004, 0.998186, 18.1731, 26.9784)",
+          "matrix(1, 0, 0, 1, -12.8192, -0.208659)",
+          "matrix(0.999788, 0.020608, -0.020608, 0.999788, 0, -45.7651)"
+        ],
+        "path": "0.5463988743309162 1",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "fraction": 1,
+        "position": "relative",
+        "sticky": {
+          "top": -4,
+          "bottom": 900.15625,
+          "left": 0,
+          "right": 1440
+        },
+        "question": {
+          "top": 125.66537475585938,
+          "bottom": 393.9473571777344,
+          "left": 638.7620849609375,
+          "right": 1130.027587890625
+        },
+        "reply": {
+          "top": 409.46478271484375,
+          "bottom": 661.025146484375,
+          "left": 767.5555419921875,
+          "right": 1291.05908203125
+        },
+        "destination": {
+          "top": 662.6386108398438,
+          "bottom": 763.4198608398438,
+          "left": 658.38818359375,
+          "right": 931.38818359375
+        },
+        "caption": {
+          "top": 800.15625,
+          "bottom": 813.65625,
+          "left": 556.734375,
+          "right": 1360
+        },
+        "foot": {
+          "top": 833.65625,
+          "bottom": 868.15625,
+          "left": 80,
+          "right": 1360
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997569, -0.0696793, 0.0696793, 0.997569, -3.96452, -10.0843)",
+          "matrix(0.998143, 0.0609133, -0.0609133, 0.998143, 18.4479, 27.4169)",
+          "matrix(1, 0, 0, 1, -12.9712, -0.0332594)",
+          "matrix(0.999839, 0.0179554, -0.0179554, 0.999839, 0, -45.122)"
+        ],
+        "path": "0.541019955654102 1",
+        "overflow": false
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "fraction": 0,
+        "position": "relative",
+        "sticky": {
+          "top": 0,
+          "bottom": 771.359375,
+          "left": 0,
+          "right": 1280
+        },
+        "question": {
+          "top": 98.9578857421875,
+          "bottom": 331.6235656738281,
+          "left": 604.186767578125,
+          "right": 1038.8726806640625
+        },
+        "reply": {
+          "top": 354.7135314941406,
+          "bottom": 569.8707275390625,
+          "left": 720.266357421875,
+          "right": 1183.334716796875
+        },
+        "destination": {
+          "top": 575.97314453125,
+          "bottom": 676.75439453125,
+          "left": 620.286865234375,
+          "right": 862.083740234375
+        },
+        "caption": {
+          "top": 689.359375,
+          "bottom": 702.859375,
+          "left": 550.5,
+          "right": 1224
+        },
+        "foot": {
+          "top": 714.859375,
+          "bottom": 749.359375,
+          "left": 56,
+          "right": 1224
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997609, -0.0691137, 0.0691137, 0.997609, -3.70465, -10.7015)",
+          "matrix(0.998203, 0.059923, -0.059923, 0.998203, 18.0662, 26.8078)",
+          "matrix(1, 0, 0, 1, -12.76, -0.276894)",
+          "matrix(0.999766, 0.0216399, -0.0216399, 0.999766, 0, -46.0153)"
+        ],
+        "path": "0.5484914067472947 1",
+        "overflow": false
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "fraction": 0.5,
+        "position": "relative",
+        "sticky": {
+          "top": 14,
+          "bottom": 785.359375,
+          "left": 0,
+          "right": 1280
+        },
+        "question": {
+          "top": 113.43375396728516,
+          "bottom": 346.31787872314453,
+          "left": 603.8936157226562,
+          "right": 1038.673095703125
+        },
+        "reply": {
+          "top": 369.08380126953125,
+          "bottom": 584.6552734375,
+          "left": 720.5526123046875,
+          "right": 1183.772216796875
+        },
+        "destination": {
+          "top": 590.2041015625,
+          "bottom": 690.9853515625,
+          "left": 620.086669921875,
+          "right": 861.883544921875
+        },
+        "caption": {
+          "top": 703.359375,
+          "bottom": 716.859375,
+          "left": 550.5,
+          "right": 1224
+        },
+        "foot": {
+          "top": 728.859375,
+          "bottom": 763.359375,
+          "left": 56,
+          "right": 1224
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997572, -0.0696498, 0.0696498, 0.997572, -3.951, -10.1164)",
+          "matrix(0.998146, 0.0608618, -0.0608618, 0.998146, 18.428, 27.3851)",
+          "matrix(1, 0, 0, 1, -12.9602, -0.0459402)",
+          "matrix(0.999835, 0.0181472, -0.0181472, 0.999835, 0, -45.1684)"
+        ],
+        "path": "0.5414088354695302 1",
+        "overflow": false
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "fraction": 1,
+        "position": "relative",
+        "sticky": {
+          "top": 29,
+          "bottom": 800.359375,
+          "left": 0,
+          "right": 1280
+        },
+        "question": {
+          "top": 129.01414489746094,
+          "bottom": 362.16455078125,
+          "left": 603.5361328125,
+          "right": 1038.4296875
+        },
+        "reply": {
+          "top": 384.5354919433594,
+          "bottom": 600.61181640625,
+          "left": 720.9019775390625,
+          "right": 1184.305419921875
+        },
+        "destination": {
+          "top": 605.4857177734375,
+          "bottom": 706.2669677734375,
+          "left": 619.8425903320312,
+          "right": 861.6394653320312
+        },
+        "caption": {
+          "top": 718.359375,
+          "bottom": 731.859375,
+          "left": 550.5,
+          "right": 1224
+        },
+        "foot": {
+          "top": 743.859375,
+          "bottom": 778.359375,
+          "left": 56,
+          "right": 1224
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997526, -0.0703037, 0.0703037, 0.997526, -4.25143, -9.40285)",
+          "matrix(0.998076, 0.0620067, -0.0620067, 0.998076, 18.8693, 28.0893)",
+          "matrix(1, 0, 0, 1, -13.2043, 0.235719)",
+          "matrix(0.999904, 0.0138873, -0.0138873, 0.999904, 0, -44.1357)"
+        ],
+        "path": "0.5327712951508128 1",
+        "overflow": false
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "fraction": 0,
+        "position": "sticky",
+        "sticky": {
+          "top": 87,
+          "bottom": 1080,
+          "left": 0,
+          "right": 1920
+        },
+        "question": {
+          "top": 287.3919372558594,
+          "bottom": 572.198974609375,
+          "left": 861.6688232421875,
+          "right": 1359.13671875
+        },
+        "reply": {
+          "top": 564.6068115234375,
+          "bottom": 843.75244140625,
+          "left": 1023.3438110351562,
+          "right": 1556.37255859375
+        },
+        "destination": {
+          "top": 811.1781005859375,
+          "bottom": 911.9593505859375,
+          "left": 887.0195922851562,
+          "right": 1160.01953125
+        },
+        "caption": {
+          "top": 935.578125,
+          "bottom": 949.078125,
+          "left": 796.734375,
+          "right": 1600
+        },
+        "foot": {
+          "top": 969.078125,
+          "bottom": 1003.578125,
+          "left": 320,
+          "right": 1600
+        },
+        "chapter": 0,
+        "transforms": [
+          "matrix(0.994978, -0.100094, 0.100094, 0.994978, -17.9566, 23.147)",
+          "matrix(0.993467, 0.114122, -0.114122, 0.993467, 38.9988, 60.2109)",
+          "matrix(1, 0, 0, 1, -24.3398, 13.0843)",
+          "matrix(0.983761, -0.179485, 0.179485, 0.983761, 0, 2.97594)"
+        ],
+        "path": "0.13874669011264928 1",
+        "overflow": false
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "fraction": 0.5,
+        "position": "sticky",
+        "sticky": {
+          "top": 87,
+          "bottom": 1080,
+          "left": 0,
+          "right": 1920
+        },
+        "question": {
+          "top": 264.8074645996094,
+          "bottom": 537.7332763671875,
+          "left": 876.2474365234375,
+          "right": 1368.5791015625
+        },
+        "reply": {
+          "top": 547.65771484375,
+          "bottom": 804.4019775390625,
+          "left": 1009.7081298828125,
+          "right": 1534.7271728515625
+        },
+        "destination": {
+          "top": 799.918212890625,
+          "bottom": 900.699462890625,
+          "left": 896.7781982421875,
+          "right": 1169.7781982421875
+        },
+        "caption": {
+          "top": 935.578125,
+          "bottom": 949.078125,
+          "left": 796.734375,
+          "right": 1600
+        },
+        "foot": {
+          "top": 969.078125,
+          "bottom": 1003.578125,
+          "left": 320,
+          "right": 1600
+        },
+        "chapter": 1,
+        "transforms": [
+          "matrix(0.997259, -0.0739912, 0.0739912, 0.997259, -5.94608, -5.37806)",
+          "matrix(0.997654, 0.0684629, -0.0684629, 0.997654, 21.3583, 32.0611)",
+          "matrix(1, 0, 0, 1, -14.5812, 1.82445)",
+          "matrix(0.999949, -0.0101435, 0.0101435, 0.999949, 0, -38.3104)"
+        ],
+        "path": "0.48405023975346995 1",
+        "overflow": false
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "fraction": 1,
+        "position": "sticky",
+        "sticky": {
+          "top": 87,
+          "bottom": 1080,
+          "left": 0,
+          "right": 1920
+        },
+        "question": {
+          "top": 235.49197387695312,
+          "bottom": 492.64141845703125,
+          "left": 895.5151977539062,
+          "right": 1380.640869140625
+        },
+        "reply": {
+          "top": 525.9539184570312,
+          "bottom": 752.677490234375,
+          "left": 992.7518310546875,
+          "right": 1505.66845703125
+        },
+        "destination": {
+          "top": 785.2325439453125,
+          "bottom": 886.0137939453125,
+          "left": 909.5057373046875,
+          "right": 1182.5057373046875
+        },
+        "caption": {
+          "top": 935.578125,
+          "bottom": 949.078125,
+          "left": 796.734375,
+          "right": 1600
+        },
+        "foot": {
+          "top": 969.078125,
+          "bottom": 1003.578125,
+          "left": 320,
+          "right": 1600
+        },
+        "chapter": 2,
+        "transforms": [
+          "matrix(0.999205, -0.0398732, 0.0398732, 0.999205, 9.71863, -42.5817)",
+          "matrix(0.999962, 0.00870996, -0.00870996, 0.999962, -1.64924, -4.65304)",
+          "matrix(1, 0, 0, 1, -1.85361, -12.8612)",
+          "matrix(0.977613, 0.21041, -0.21041, 0.977613, 0, -92.1578)"
+        ],
+        "path": "0.9344105635316401 1",
+        "overflow": false
+      }
+    ],
+    "accessibility": [
+      {
+        "theme": "light",
+        "violations": []
+      },
+      {
+        "theme": "dark",
+        "violations": []
+      }
+    ],
+    "checks": [
+      "The question, reply, destination, and letterpress change transform with scroll; the connector draws and the active chapter advances.",
+      "Phones, tablets, and short viewports use the unpinned layout without horizontal overflow.",
+      "A live reduced-motion preference removes transforms and pinning.",
+      "The homepage has no video elements or video requests.",
+      "The complete illustrated example and all three explanations render without JavaScript."
+    ],
+    "errors": []
+  },
+  "facts": "The result figures, labels, channels, categories, tags, and details; plan names, prices, and features; service names and scope lists; and team records match v3.",
+  "hero": "The final hero headline fits at 320px, 390px, and 1440px.",
+  "build": "The final production build passes."
+}

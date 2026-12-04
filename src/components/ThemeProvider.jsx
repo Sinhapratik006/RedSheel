@@ -6,7 +6,7 @@ export default function ThemeProvider({ children }) {
   return (
     <NextThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       disableTransitionOnChange
       enableSystem={false}
       storageKey="redsheel-theme"

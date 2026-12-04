@@ -1,0 +1,157 @@
+{
+  "layouts": [
+    {
+      "route": "/",
+      "viewport": 320,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "viewport": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "viewport": 768,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "viewport": 1440,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "viewport": 320,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "viewport": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "viewport": 768,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/services",
+      "viewport": 1440,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/results",
+      "viewport": 320,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/results",
+      "viewport": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/results",
+      "viewport": 768,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/results",
+      "viewport": 1440,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "viewport": 320,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "viewport": 390,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "viewport": 768,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "viewport": 1440,
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/services",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/results",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/services",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/results",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "interactions": [
+    "Campaign carousel advances and wraps through all six results.",
+    "Service accordion opens the selected service and closes the previous service.",
+    "FAQ controls expand and collapse the corresponding answers.",
+    "Theme switching works and persists after reload.",
+    "Mobile navigation supports Escape and closes after same-page anchor navigation.",
+    "Pricing preserves the selected plan and calendar loads only on request.",
+    "Audit form routes to the configured calendar and encodes the email correctly. No real booking was submitted.",
+    "Reduced motion removes parallax transforms and the pinned story layout."
+  ],
+  "errors": [],
+  "date": "2026-09-27",
+  "build": "npm run build passed.",
+  "calendar": "The configured Cal.com event returned HTTP 200 and displayed the organizer, 30-minute event, Google Meet, and calendar. No booking was submitted.",
+  "progressiveEnhancement": "The hero, pricing, and contact link render with JavaScript disabled."
+}

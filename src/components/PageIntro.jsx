@@ -1,64 +1,29 @@
-"use client";
+import { Parallax } from "./Motion";
+import IntroPanel from "./IntroPanel";
 
-import { motion } from "framer-motion";
-import SectionShell from "./SectionShell";
-import { fraunces } from "../lib/fonts";
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-export default function PageIntro({
-  eyebrow,
-  title,
-  description,
-  align = "center",
-}) {
-  const alignClass =
-    align === "center"
-      ? "items-center text-center mx-auto"
-      : "items-start text-left";
-  const copyWidth = align === "center" ? "mx-auto" : "";
-
+// `panel` picks the post-card picture beside the intro ("services" or
+// "contact"). Pages without one (FAQ, sources) render the intro at full width.
+// `compact` cuts the intro down to a short band, for /contact, where the booking
+// calendar has to show without scrolling.
+export default function PageIntro({ label, children, description, panel, compact = false }) {
   return (
-    <SectionShell noPadding className="pt-44 lg:pt-52 pb-12">
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-        className={`flex flex-col max-w-4xl ${alignClass}`}
-      >
-        {eyebrow && (
-          <motion.div
-            variants={fadeInUp}
-            className="theme-pill"
-          >
-            <span className="h-2 w-2 rounded-full bg-brand-500"></span>
-            {eyebrow}
-          </motion.div>
+    <section className={`page-intro page-intro-${panel || "plain"} ${compact ? "page-intro-compact" : ""}`}>
+      <div className="container page-intro-layout">
+        <div className="page-intro-copy">
+          <span className="eyebrow">
+            <i className="status-dot" />
+            {label}
+          </span>
+          <h1>{children}</h1>
+          <p>{description}</p>
+        </div>
+        {panel && (
+          <Parallax className="intro-panel" distance={34} horizontal={20}>
+            <IntroPanel kind={panel} />
+            <span className="intro-label">REDSHEEL / {label}</span>
+          </Parallax>
         )}
-
-        <motion.h1
-          variants={fadeInUp}
-          className={`${fraunces.className} mt-8 max-w-3xl text-[2.85rem] font-medium leading-[0.96] text-[#241913] dark:text-[#fff7ec] sm:text-[4rem] ${copyWidth}`}
-        >
-          {title}
-        </motion.h1>
-
-        {description && (
-          <motion.p
-            variants={fadeInUp}
-            className={`theme-copy mt-6 max-w-2xl text-[1.02rem] leading-8 ${copyWidth}`}
-          >
-            {description}
-          </motion.p>
-        )}
-      </motion.div>
-    </SectionShell>
+      </div>
+    </section>
   );
 }

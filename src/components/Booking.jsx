@@ -1,33 +1,25 @@
 "use client";
-
-import { useMemo, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useTheme } from "next-themes";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { ExternalLink } from "lucide-react";
-import { fraunces } from "../lib/fonts";
-import SectionHeading from "./SectionHeading";
-import SectionShell from "./SectionShell";
 import { CAL_BOOKING_LINK } from "../config";
 import { getCalBookingUrl, normalizeCalLink } from "../utils/calBooking";
 
 const CAL_ACCENT = "#f34451";
+const radii = {
+  "--cal-radius": "0.75rem",
+  "--cal-radius-md": "0.9rem",
+  "--cal-radius-lg": "1rem",
+  "--cal-radius-xl": "1.15rem",
+  "--cal-radius-2xl": "1.35rem",
+};
 
+// Cal.com themed to the site: coral accent, cream in light, roasted brown in dark.
 const CAL_THEME = {
-  theme: "auto",
   styles: {
     branding: { brandColor: CAL_ACCENT },
     body: { background: "transparent" },
-    availabilityDatePicker: {
-      background: "transparent",
-      color: "#241913",
-    },
-    enabledDateButton: {
-      background: "#fff8ef",
-      color: "#241913",
-    },
-    disabledDateButton: {
-      background: "transparent",
-      color: "#a99478",
-    },
   },
   cssVarsPerTheme: {
     light: {
@@ -51,11 +43,7 @@ const CAL_THEME = {
       "--cal-text-subtle": "#8a6c57",
       "--cal-text-muted": "#a99478",
       "--cal-text-inverted": "#fff7ec",
-      "--cal-radius": "0.75rem",
-      "--cal-radius-md": "0.9rem",
-      "--cal-radius-lg": "1rem",
-      "--cal-radius-xl": "1.15rem",
-      "--cal-radius-2xl": "1.35rem",
+      ...radii,
     },
     dark: {
       "--cal-brand": CAL_ACCENT,
@@ -78,31 +66,32 @@ const CAL_THEME = {
       "--cal-text-subtle": "#b7a28a",
       "--cal-text-muted": "#8a6c57",
       "--cal-text-inverted": "#fff7ec",
-      "--cal-radius": "0.75rem",
-      "--cal-radius-md": "0.9rem",
-      "--cal-radius-lg": "1rem",
-      "--cal-radius-xl": "1.15rem",
-      "--cal-radius-2xl": "1.35rem",
+      ...radii,
     },
   },
 };
 
-export default function Booking() {
+// `prefill` carries what the visitor typed into the qualifying form
+// ({ name, email, notes }). Cal.com fills its own booking form with it.
+export default function Booking({ prefill = {} }) {
+  const { resolvedTheme } = useTheme();
   const calLink = useMemo(() => normalizeCalLink(CAL_BOOKING_LINK), []);
   const bookingUrl = useMemo(() => getCalBookingUrl(CAL_BOOKING_LINK), []);
   const hasBookingLink = Boolean(calLink);
   const [isLoaded, setIsLoaded] = useState(false);
+  const theme = resolvedTheme === "dark" ? "dark" : "light";
 
   useEffect(() => {
     if (!hasBookingLink) return;
+    let timer;
     (async function () {
       const cal = await getCalApi();
       cal("ui", {
         ...CAL_THEME,
+        theme,
         hideEventTypeDetails: false,
         layout: "month_view",
       });
-      
       cal("on", {
         action: "*",
         callback: (e) => {
@@ -111,144 +100,92 @@ export default function Booking() {
           }
         },
       });
-
-      // Safety fallback to ensure it eventually shows even if events fail
-      setTimeout(() => setIsLoaded(true), 3000);
+      // If the events never arrive, show the embed anyway.
+      timer = setTimeout(() => setIsLoaded(true), 3000);
     })();
-  }, [hasBookingLink]);
+    return () => clearTimeout(timer);
+  }, [hasBookingLink, theme]);
+
+  const config = {
+    layout: "month_view",
+    theme,
+    ...(prefill.name && { name: prefill.name }),
+    ...(prefill.email && { email: prefill.email }),
+    ...(prefill.notes && { notes: prefill.notes }),
+  };
+  const embedKey = `${theme}|${prefill.name || ""}|${prefill.email || ""}|${prefill.notes || ""}`;
 
   return (
-    <SectionShell id="booking" noPadding className="pt-44 pb-24 lg:pt-52 lg:pb-32">
-      <SectionHeading
-        eyebrow="Book a call"
-        title="A booking flow that feels native to the site."
-        description="Simple context on the left, clean scheduling on the right, and no extra friction before the conversation starts."
-      />
-
-      <div className="mt-24 grid gap-6 lg:mt-28 xl:grid-cols-[0.84fr_1.16fr] xl:items-start">
-        <div className="theme-card p-8">
-          <h2 className={`${fraunces.className} text-[2.2rem] tracking-tight text-[#241913] dark:text-[#fff7ec]`}>
-            Book a focused strategy call.
-          </h2>
-          <p className="theme-copy mt-4 max-w-xl text-[15px] leading-relaxed">
-            We will use the session to look at platform fit, current growth friction,
-            and where Reddit or X can create the clearest momentum.
+    <section className="booking-section" id="booking">
+      <div className="container booking-grid">
+        <div className="booking-card">
+          <h2>Book a focused strategy call.</h2>
+          <p>
+            We'll use the call to look at your category on Reddit, which threads
+            already rank, and what ChatGPT and Perplexity say about your space.
           </p>
-
-          <div className="mt-8 space-y-4">
+          <ul>
             {[
-              "Platform fit and message review",
-              "Fast audit of your current growth loop",
-              "Next-step recommendation after the call",
+              "Your category on Reddit, and who's already in the threads",
+              "What the AI models answer about your space",
+              "An honest read on whether Reddit is worth your money",
             ].map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-3 text-[15px] font-medium text-[#5f4c3d] dark:text-[#d9ccb9]"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
-                <span>{item}</span>
-              </div>
+              <li key={item}>
+                <span className="booking-dot" aria-hidden="true" />
+                {item}
+              </li>
             ))}
-          </div>
-
+          </ul>
           {hasBookingLink ? (
             <a
-              className="group relative mt-10 inline-flex items-center justify-center rounded-full bg-brand-500 px-7 py-3.5 text-[15px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_34px_rgba(243,68,81,0.24)] transition hover:bg-brand-600"
+              className="booking-open"
               href={bookingUrl}
               target="_blank"
               rel="noreferrer"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-[5px] rounded-full border-2 border-dashed border-white/55"
-              />
               Open booking in a new tab
-              <ExternalLink className="ml-2 h-4 w-4" />
+              <ExternalLink size={16} />
             </a>
           ) : (
-            <div className="theme-card-muted mt-10 p-6">
-              <p className="text-[15px] font-bold text-[#241913] dark:text-[#fff7ec]">
-                Add your Cal.com event link to activate the live scheduler.
-              </p>
-              <p className="theme-copy mt-2 text-sm leading-6">
-                Set <code className="rounded bg-white/60 px-1.5 py-0.5 text-zinc-950 dark:bg-black/40 dark:text-zinc-50">NEXT_PUBLIC_CAL_LINK</code>
-                {" "}to a Cal.com path like <code className="rounded bg-white/60 px-1.5 py-0.5 text-zinc-950 dark:bg-black/40 dark:text-zinc-50">your-user/intro-call</code>.
-              </p>
-            </div>
+            <p className="booking-note">
+              Set NEXT_PUBLIC_CAL_LINK to a Cal.com path like your-user/intro-call.
+            </p>
           )}
         </div>
 
-        <div className="theme-card p-3 sm:p-4">
+        <div className="booking-card booking-embed">
           {hasBookingLink ? (
-            <div className="relative w-full min-h-[520px] max-h-[560px] overflow-y-auto overflow-x-hidden rounded-[22px] border border-[#ded1bf] bg-[#fff9f1] pr-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35)] dark:border-[#3a2c21] dark:bg-[#1d1713] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.03)]">
+            <div className="cal-frame">
               {!isLoaded && (
-                <div className="absolute inset-0 z-0 flex flex-col bg-[#fff9f1] p-4 sm:p-6 dark:bg-[#1d1713]">
-                  {/* Top Details Skeleton */}
-                  <div className="flex w-full flex-col gap-3">
-                    <div className="h-8 w-8 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800/60" />
-                    <div className="mt-1 h-3.5 w-32 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60" />
-                    <div className="h-7 w-48 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60" />
-                    <div className="mt-2 h-3.5 w-16 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60" />
-                    <div className="h-3.5 w-36 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60" />
-                    <div className="h-3.5 w-32 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60" />
-                  </div>
-
-                  {/* Bottom Calendar Skeleton */}
-                  <div className="mt-8 flex w-full flex-1 flex-col gap-4">
-                    <div className="flex items-center justify-between px-1">
-                      <div className="h-4 w-24 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60" />
-                      <div className="flex gap-3">
-                        <div className="h-4 w-4 animate-pulse rounded-sm bg-zinc-200 dark:bg-zinc-800/60" />
-                        <div className="h-4 w-4 animate-pulse rounded-sm bg-zinc-200 dark:bg-zinc-800/60" />
-                      </div>
-                    </div>
-                    
-                    {/* Days row */}
-                    <div className="grid grid-cols-7 gap-2 px-1 pb-2">
-                      {Array.from({ length: 7 }).map((_, i) => (
-                        <div key={`day-${i}`} className="mx-auto h-2.5 w-6 animate-pulse rounded-sm bg-zinc-200 dark:bg-zinc-800/60" />
-                      ))}
-                    </div>
-
-                    {/* Grid */}
-                    <div className="grid flex-1 grid-cols-7 gap-2 pb-4">
-                      {Array.from({ length: 35 }).map((_, i) => (
-                        <div
-                          key={`slot-${i}`}
-                          className="aspect-square w-full animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800/60"
-                        />
-                      ))}
-                    </div>
+                <div className="cal-skeleton" aria-hidden="true">
+                  <i className="sk sk-avatar" />
+                  <i className="sk sk-line w32" />
+                  <i className="sk sk-line w48 tall" />
+                  <i className="sk sk-line w16" />
+                  <i className="sk sk-line w36" />
+                  <div className="sk-grid">
+                    {Array.from({ length: 35 }).map((_, i) => (
+                      <i key={i} className="sk" />
+                    ))}
                   </div>
                 </div>
               )}
-              <div
-                className={`relative z-10 w-full transition-opacity duration-700 ${
-                  isLoaded ? "opacity-100" : "opacity-0"
-                }`}
-              >
+              <div className={`cal-live ${isLoaded ? "is-loaded" : ""}`}>
                 <Cal
+                  key={embedKey}
                   calLink={calLink}
-                  className="h-full w-full"
                   style={{ width: "100%", height: "100%" }}
-                  config={{ layout: "month_view", theme: "auto" }}
+                  config={config}
                 />
               </div>
             </div>
           ) : (
-            <div className="theme-card-muted flex min-h-[640px] items-center justify-center p-8 text-center">
-              <div className="max-w-md">
-                <p className={`${fraunces.className} text-[2rem] text-[#241913] dark:text-[#fff7ec]`}>
-                  Cal.com embed placeholder
-                </p>
-                <p className="theme-copy mt-3 text-[15px] leading-relaxed">
-                  The booking UI will appear here as soon as the Cal.com event path is configured.
-                </p>
-              </div>
+            <div className="cal-missing">
+              <p>The booking calendar will appear here once the Cal.com link is set.</p>
             </div>
           )}
         </div>
       </div>
-    </SectionShell>
+    </section>
   );
 }
