@@ -46,12 +46,12 @@ export const proofBand = {
       source: "redsheel-impressions",
     },
     {
-      value: "more than 75,000",
+      value: "more than 80,000",
       label: "karma, and mod on some of Reddit's biggest subreddits",
       source: "redsheel-karma",
     },
     {
-      value: "0 to 5,000+",
+      value: "0 to 15,000+",
       label: "weekly visitors on a subreddit we built from nothing",
       source: "redsheel-subreddit",
     },
